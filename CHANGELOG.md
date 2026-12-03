@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.26 - 2026-12-03
+- Dashboard panes: right-click Copy/Paste menu (#26)
+
 ## 0.1.25 - 2026-11-26
 - Build: install cmake-core instead of cmake (FreeBSD package renamed) (#25)
 
