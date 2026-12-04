@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.27 - 2026-12-04
+- Sync project/: security check --accept covers your own account changes (#27)
+
 ## 0.1.26 - 2026-12-03
 - Dashboard panes: right-click Copy/Paste menu (#26)
 
