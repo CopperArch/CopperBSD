@@ -5,6 +5,10 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.28 - 2026-12-09
+- Sync project/: daily routine quick runs wait for the full run; sturdier DuckDNS updates
+- Update popup with what's new, Skip and Later; guided setup in project/
+
 ## 0.1.27 - 2026-12-04
 - Sync project/: security check --accept covers your own account changes (#27)
 
