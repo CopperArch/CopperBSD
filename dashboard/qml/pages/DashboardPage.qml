@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -388,6 +389,21 @@ Kirigami.Page {
     }
 
     // ── update ───────────────────────────────────────────────────────────
+    // New versions are offered, never applied unasked: checked shortly after
+    // start and every 6 h; the sheet opens by itself once per version unless
+    // that version was skipped, or "Later" was pressed in the last day.
+    Settings { id: updateLater; category: "updateOffer"; property string version: ""; property real at: 0 }
+    Timer { interval: 8000; running: true; onTriggered: dash.checkUpdate() }
+    Timer { interval: 6 * 3600 * 1000; running: true; repeat: true; onTriggered: dash.checkUpdate() }
+    Connections {
+        target: dash
+        function onUpdateChanged() {
+            const u = dash.update
+            if (dash.updateChecking || updateSheet.opened || u.available !== "yes" || u.skipped) return
+            if (updateLater.version === u.latest && Date.now() - updateLater.at < 86400000) return
+            updateSheet.open()
+        }
+    }
     Sheet {
         id: updateSheet
         title: qsTr("Update")
@@ -404,6 +420,25 @@ Kirigami.Page {
         }
         KV { k: qsTr("Installed"); v: dash.update.installed || qsTr("unknown") }
         KV { k: qsTr("Latest on GitHub"); v: dash.update.latest || qsTr("unknown") }
+        // What the newer versions add (CHANGELOG.md, via the updater's --notes)
+        T {
+            visible: dash.update.available === "yes"
+            Layout.fillWidth: true; Layout.topMargin: 6
+            font.capitalization: Font.MixedCase; font.bold: true; color: Theme.bright; font.pixelSize: 13
+            text: (dash.update.changes || []).length ? qsTr("What's new") : qsTr("No notes were published for this version.")
+        }
+        Repeater {
+            model: dash.update.available === "yes" ? (dash.update.changes || []) : []
+            delegate: T {
+                required property var modelData
+                Layout.fillWidth: true
+                font.capitalization: Font.MixedCase; wrapMode: Text.Wrap; elide: Text.ElideNone
+                font.pixelSize: 12; color: Theme.ink
+                textFormat: Text.PlainText
+                text: modelData.version + (modelData.date ? "  ·  " + modelData.date : "") + "\n"
+                      + (modelData.items || []).map(i => "  •  " + i).join("\n")
+            }
+        }
         T {
             Layout.fillWidth: true
             font.capitalization: Font.MixedCase; wrapMode: Text.Wrap; elide: Text.ElideNone
@@ -414,6 +449,17 @@ Kirigami.Page {
         }
         footer: [
             FixBtn { text: qsTr("Check again"); enabled: !dash.updateChecking; onClicked: dash.checkUpdate() },
+            FixBtn {
+                visible: dash.update.available === "yes"
+                text: qsTr("Skip this update")
+                tip: qsTr("Don't offer this version again; you'll be told about the next one")
+                onClicked: { updateSheet.close(); dash.runFixes([{ id: "update_skip", args: {}, label: qsTr("Skip version %1").arg(dash.update.latest) }], qsTr("Skip update")) }
+            },
+            FixBtn {
+                visible: dash.update.available === "yes"
+                text: qsTr("Later")
+                onClicked: { updateLater.version = dash.update.latest; updateLater.at = Date.now(); updateSheet.close() }
+            },
             Item { Layout.fillWidth: true },
             FixBtn {
                 text: qsTr("Upgrade packages")

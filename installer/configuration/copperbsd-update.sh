@@ -5,6 +5,7 @@
 # dashboard's Update button runs it through the repair server (which is root).
 #
 #   copperbsd-update --check     compare versions; changes nothing, needs no root
+#   copperbsd-update --notes     print the published CHANGELOG.md (what's new; no root)
 #   copperbsd-update             download the latest tree and apply it (root)
 #   copperbsd-update --force     apply even when the versions already match
 #
@@ -200,6 +201,7 @@ apply()
     reapply_project || warn=1
 
     cp "$SRC/VERSION" "$VFILE" && chmod 644 "$VFILE"
+    rm -f /var/db/freebsd-media-update.skip
     if [ $warn -eq 0 ]; then
         say "CopperBSD is now version $late"
     else
@@ -212,10 +214,11 @@ main()
 {
     case "${1:-}" in
         --check)   check ;;
+        --notes)   fetch -T 20 -qo - "https://raw.githubusercontent.com/$REPO/$BRANCH/CHANGELOG.md" 2>/dev/null ;;
         --force)   apply yes ;;
         "")        apply no ;;
         -h|--help) sed -n '3,12p' "$0" | sed 's/^# \{0,1\}//' ;;
-        *)         say "usage: copperbsd-update [--check|--force]"; return 2 ;;
+        *)         say "usage: copperbsd-update [--check|--notes|--force]"; return 2 ;;
     esac
 }
 
