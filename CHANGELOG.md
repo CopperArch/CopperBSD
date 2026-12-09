@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.31 - 2026-12-09
+- Sync project/: delete replaced CAM copies from Radarr's recycle bin
+
 ## 0.1.30 - 2026-12-09
 - Sync project/: search for better copies of CAM movies every 3 hours
 
