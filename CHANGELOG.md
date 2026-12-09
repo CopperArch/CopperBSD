@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.30 - 2026-12-09
+- Sync project/: search for better copies of CAM movies every 3 hours
+
 ## 0.1.29 - 2026-12-09
 - Sync project/: remove imported files with no English audio, block Russian dub groups
 
