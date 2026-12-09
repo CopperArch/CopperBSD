@@ -46,7 +46,7 @@ trap 'rm -rf "$TMP"' EXIT INT TERM
     --exclude 'templates/dashboard/status-dashboard-install.sh' \
     --exclude 'templates/dashboard/status-dashboard-run.sh' \
     --exclude 'templates/dashboard/status-dashboard-show.sh' \
-    install.py rebuild lib stacks vpn templates profiles/example.yaml ) \
+    install.py setup.sh installer rebuild lib stacks vpn templates profiles/example.yaml ) \
     | tar -xf - -C "$TMP"
 
 for f in $OWNED; do
