@@ -1,4 +1,4 @@
 source:  github.com/CopperArch/freebsd-media-setup-with-dash
-version: 0.6.29
-commit:  676dd4f7382cfe5cf22868ba4b173af17501f364
+version: 0.6.30
+commit:  50a25fe275f096792ae94a04275d3745f34c04d6
 synced by tools/sync-project.sh; do not edit the copied files here
