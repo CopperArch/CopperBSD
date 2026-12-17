@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.33 - 2026-12-17
+- Sync project/: lock down the dashboard server, quieter heat alarms, jails kept off on purpose (#28)
+
 ## 0.1.32 - 2026-12-10
 - Sync project/: a sudo/doas typo retried successfully is not a warning
 
