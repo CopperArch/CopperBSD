@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.34 - 2026-12-18
+- Sync project/ from freebsd-media-setup 7fd08d2: dashboard AI panes fall back to another free model when rate-limited
+
 ## 0.1.33 - 2026-12-17
 - Sync project/: lock down the dashboard server, quieter heat alarms, jails kept off on purpose (#28)
 
