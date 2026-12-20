@@ -5,6 +5,9 @@ merged to `main` gets the next patch number from
 `.github/workflows/bump-version.yml`, which also adds the change to this file.
 A change that edits `VERSION` itself (for a bigger jump) is left as it is.
 
+## 0.1.36 - 2026-12-20
+- Sync project/ from freebsd-media-setup: Seerr naming cleanup (#30)
+
 ## 0.1.35 - 2026-12-20
 - Sync project/ from freebsd-media-setup 72768f5: hourly heal wakes indexers the VPN rotation put into backoff (#29)
 
