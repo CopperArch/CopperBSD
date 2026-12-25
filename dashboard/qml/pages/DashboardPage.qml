@@ -188,7 +188,9 @@ Kirigami.Page {
                 id: grid
                 width: flick.width - (page.cols === 4 ? 0 : 12)
                 height: page.cols === 4 ? flick.height : implicitHeight
-                columns: page.cols
+                // wide: twelfths, as the web dashboard (attention 4, host 5, thermals 3; the rest 3 each)
+                columns: page.cols === 4 ? 12 : page.cols
+                function span(n) { return page.cols === 4 ? Math.floor((width - 11 * columnSpacing) / 12 * n + (n - 1) * columnSpacing) : -1 }
                 columnSpacing: 12
                 rowSpacing: 12
 
@@ -198,66 +200,78 @@ Kirigami.Page {
                     id: attention
                     d: page.d
                     Layout.column: 0; Layout.row: 0
-                    Layout.columnSpan: page.cols === 4 ? 2 : page.cols
+                    Layout.columnSpan: page.cols === 4 ? 4 : page.cols
                     Layout.rowSpan: page.cols === 4 ? 2 : 1
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 200
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(4) : 200
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(4) : Number.POSITIVE_INFINITY
                     Layout.preferredHeight: page.cols === 4 ? 100 : 300
                     Layout.minimumHeight: page.cols === 4 ? 120 : 260
                 }
                 HostPanel {
                     d: page.live
-                    Layout.column: page.cols === 4 ? 2 : 0
+                    Layout.column: page.cols === 4 ? 4 : 0
+                    Layout.columnSpan: page.cols === 4 ? 5 : 1
                     Layout.row: page.cols === 4 ? 0 : 1
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: page.cols === 4 ? 100 : grid.minH
-                    Layout.verticalStretchFactor: 100
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(5) : 100
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(5) : Number.POSITIVE_INFINITY
+                    Layout.preferredHeight: page.cols === 4 ? 130 : grid.minH
+                    Layout.verticalStretchFactor: 130
                 }
                 ThermalPanel {
                     d: page.live
-                    Layout.column: page.cols === 4 ? 3 : page.cols === 2 ? 1 : 0
+                    Layout.columnSpan: page.cols === 4 ? 3 : 1
+                    Layout.column: page.cols === 4 ? 9 : page.cols === 2 ? 1 : 0
                     Layout.row: page.cols === 4 ? 0 : page.cols === 2 ? 1 : 2
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: page.cols === 4 ? 100 : grid.minH
-                    Layout.verticalStretchFactor: 100
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(3) : 100
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(3) : Number.POSITIVE_INFINITY
+                    Layout.preferredHeight: page.cols === 4 ? 130 : grid.minH
+                    Layout.verticalStretchFactor: 130
                 }
                 JailsPanel {
                     d: page.d
-                    Layout.column: page.cols === 4 ? 2 : 0
+                    Layout.column: page.cols === 4 ? 4 : 0
                     Layout.row: page.cols === 4 ? 1 : page.cols === 2 ? 2 : 3
-                    Layout.columnSpan: page.cols === 1 ? 1 : 2
+                    Layout.columnSpan: page.cols === 4 ? 8 : page.cols === 1 ? 1 : 2
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 200
-                    Layout.preferredHeight: page.cols === 4 ? 90 : grid.minH
-                    Layout.verticalStretchFactor: 90
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(8) : 200
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(8) : Number.POSITIVE_INFINITY
+                    Layout.preferredHeight: page.cols === 4 ? 72 : grid.minH
+                    Layout.verticalStretchFactor: 72
                 }
                 StoragePanel {
                     d: page.live
                     Layout.column: 0
+                    Layout.columnSpan: page.cols === 4 ? 3 : 1
                     Layout.row: page.cols === 4 ? 2 : page.cols === 2 ? 3 : 4
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 100
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(3) : 100
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(3) : Number.POSITIVE_INFINITY
                     Layout.preferredHeight: page.cols === 4 ? 135 : 320
                     Layout.verticalStretchFactor: 135
                 }
                 MediaPanel {
                     d: page.d
-                    Layout.column: page.cols === 1 ? 0 : 1
+                    Layout.columnSpan: page.cols === 4 ? 3 : 1
+                    Layout.column: page.cols === 4 ? 3 : page.cols === 1 ? 0 : 1
                     Layout.row: page.cols === 4 ? 2 : page.cols === 2 ? 3 : 5
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 100
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(3) : 100
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(3) : Number.POSITIVE_INFINITY
                     Layout.preferredHeight: page.cols === 4 ? 135 : 320
                     Layout.verticalStretchFactor: 135
                 }
                 ServicesPanel {
                     d: page.d
                     onChangeVpn: { vpnSheet.note = ""; vpnSheet.open() }
-                    Layout.column: page.cols === 4 ? 2 : 0
+                    Layout.columnSpan: page.cols === 4 ? 3 : 1
+                    Layout.column: page.cols === 4 ? 6 : 0
                     Layout.row: page.cols === 4 ? 2 : page.cols === 2 ? 4 : 6
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 100
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(3) : 100
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(3) : Number.POSITIVE_INFINITY
                     Layout.preferredHeight: page.cols === 4 ? 135 : 320
                     Layout.verticalStretchFactor: 135
                 }
@@ -270,10 +284,12 @@ Kirigami.Page {
                         schedSheet.note = ""
                         schedSheet.open()
                     }
-                    Layout.column: page.cols === 4 ? 3 : page.cols === 2 ? 1 : 0
+                    Layout.columnSpan: page.cols === 4 ? 3 : 1
+                    Layout.column: page.cols === 4 ? 9 : page.cols === 2 ? 1 : 0
                     Layout.row: page.cols === 4 ? 2 : page.cols === 2 ? 4 : 7
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    Layout.preferredWidth: 100
+                    Layout.preferredWidth: page.cols === 4 ? grid.span(3) : 100
+                    Layout.maximumWidth: page.cols === 4 ? grid.span(3) : Number.POSITIVE_INFINITY
                     Layout.preferredHeight: page.cols === 4 ? 135 : 320
                     Layout.verticalStretchFactor: 135
                 }
